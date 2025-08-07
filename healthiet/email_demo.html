@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Password Reset Demo - Healthiet</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 20px;
+            line-height: 1.6;
+        }
+        .demo-section {
+            background: #f8f9fa;
+            padding: 20px;
+            margin: 20px 0;
+            border-radius: 8px;
+            border-left: 4px solid #007bff;
+        }
+        .step {
+            background: white;
+            padding: 15px;
+            margin: 10px 0;
+            border-radius: 5px;
+            border: 1px solid #dee2e6;
+        }
+        .button {
+            background: #007bff;
+            color: white;
+            padding: 10px 20px;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+            font-size: 16px;
+        }
+        .button:hover {
+            background: #0056b3;
+        }
+        .code {
+            background: #f8f9fa;
+            padding: 10px;
+            border-radius: 4px;
+            font-family: monospace;
+            margin: 10px 0;
+        }
+        .success {
+            color: #28a745;
+            font-weight: bold;
+        }
+        .error {
+            color: #dc3545;
+            font-weight: bold;
+        }
+        #result {
+            margin-top: 15px;
+            padding: 10px;
+            border-radius: 4px;
+        }
+    </style>
+</head>
+<body>
+    <h1>🔧 Password Reset Email System Demo</h1>
+    
+    <div class="demo-section">
+        <h2>📧 How the Email System Works</h2>
+        
+        <div class="step">
+            <h3>Step 1: User Requests Password Reset</h3>
+            <p>User enters their email address on the forgot password form</p>
+            <div class="code">POST /api/auth/request-password-reset<br>{ "email": "user@example.com" }</div>
+        </div>
+        
+        <div class="step">
+            <h3>Step 2: System Generates Token & Sends Email</h3>
+            <p>Server creates a secure token and sends reset email using nodemailer</p>
+            <div class="code">
+                // Backend Process:<br>
+                1. Generate crypto token<br>
+                2. Save hashed token to user record<br>
+                3. Send email with reset link<br>
+                4. Link format: /reset_password.html?token=xxx&email=user@example.com
+            </div>
+        </div>
+        
+        <div class="step">
+            <h3>Step 3: User Clicks Email Link</h3>
+            <p>User clicks the link in their email and enters new password</p>
+            <div class="code">GET /reset_password.html?token=abc123&email=user@example.com</div>
+        </div>
+        
+        <div class="step">
+            <h3>Step 4: Password Reset Completed</h3>
+            <p>System validates token and updates password</p>
+            <div class="code">POST /api/auth/reset-password<br>{ "token": "abc123", "email": "user@example.com", "password": "newpass" }</div>
+        </div>
+    </div>
+    
+    <div class="demo-section">
+        <h2>🧪 Test Password Reset Email</h2>
+        <p>Enter an email address to test the password reset email functionality:</p>
+        
+        <form id="testForm">
+            <input type="email" id="testEmail" placeholder="Enter email to test" required style="padding: 10px; width: 300px; margin-right: 10px;">
+            <button type="submit" class="button">Send Test Reset Email</button>
+        </form>
+        
+        <div id="result"></div>
+    </div>
+    
+    <div class="demo-section">
+        <h2>⚙️ Email Configuration Required</h2>
+        <p>To use the email system, update your <code>.env</code> file:</p>
+        <div class="code">
+# Email Configuration<br>
+EMAIL_HOST=smtp.gmail.com<br>
+EMAIL_PORT=587<br>
+EMAIL_USER=your-email@gmail.com<br>
+EMAIL_PASS=your-app-password<br>
+EMAIL_FROM=noreply@healthiet.com<br>
+FRONTEND_URL=http://localhost:5000
+        </div>
+        
+        <h3>📋 Gmail Setup Instructions:</h3>
+        <ol>
+            <li>Enable 2-Factor Authentication on your Gmail account</li>
+            <li>Go to Google Account → Security → 2-Step Verification</li>
+            <li>Generate an "App Password" for Mail</li>
+            <li>Use the generated app password in EMAIL_PASS</li>
+        </ol>
+    </div>
+
+    <script>
+        document.getElementById('testForm').addEventListener('submit', async function(e) {
+            e.preventDefault();
+            
+            const email = document.getElementById('testEmail').value;
+            const resultDiv = document.getElementById('result');
+            
+            resultDiv.innerHTML = '<p>📤 Sending test email...</p>';
+            resultDiv.style.background = '#fff3cd';
+            resultDiv.style.border = '1px solid #ffeeba';
+            
+            try {
+                const response = await fetch('/api/auth/request-password-reset', {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json',
+                    },
+                    body: JSON.stringify({ email: email })
+                });
+                
+                const data = await response.json();
+                
+                if (response.ok) {
+                    resultDiv.innerHTML = `<p class="success">✅ ${data.message}</p>`;
+                    resultDiv.style.background = '#d4edda';
+                    resultDiv.style.border = '1px solid #c3e6cb';
+                } else {
+                    resultDiv.innerHTML = `<p class="error">❌ ${data.message}</p>`;
+                    resultDiv.style.background = '#f8d7da';
+                    resultDiv.style.border = '1px solid #f5c6cb';
+                }
+            } catch (error) {
+                resultDiv.innerHTML = `<p class="error">❌ Network error: ${error.message}</p>`;
+                resultDiv.style.background = '#f8d7da';
+                resultDiv.style.border = '1px solid #f5c6cb';
+            }
+        });
+    </script>
+</body>
+</html>

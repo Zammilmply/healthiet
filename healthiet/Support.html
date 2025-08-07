@@ -1,0 +1,843 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Healthiet - Support</title>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700&family=Open+Sans:wght@800&display=swap"
+        rel="stylesheet"
+    />
+    <link rel="stylesheet" href="style.css">
+     <!-- Centralized Authentication System -->
+    <script src="js/globalAuth.js"></script>
+    <script src="js/authInit.js"></script>
+    <script src="js/clientLogger.js"></script>
+    <style>
+        body {
+            margin: 0;
+            padding: 0;
+            font-family: "Montserrat", sans-serif;
+            background: #126663;
+            display: flex;
+            flex-direction: column;
+            min-height: 100vh;
+            overflow-x: hidden;
+        }
+
+        .support-container {
+            width: 100%;
+            min-height: 100vh;
+            position: relative;
+            display: flex;
+            flex-direction: column;
+            overflow: hidden;
+        }
+
+        .decorative-element-top {
+            width: 300px;
+            height: 300px;
+            position: absolute;
+            right: -35px;
+            top: -10px;
+            flex-shrink: 0;
+            animation: float 6s ease-in-out infinite;
+            z-index: 0;
+        }
+
+        .decorative-element-bottom {
+            position: absolute;
+            width: max-content;
+            height: max-content;
+            padding: 0;
+            bottom: -15px;
+            left: 0;
+            animation: float 6s ease-in-out infinite alternate;
+            z-index: 0;
+        }
+
+        @keyframes float {
+            0% {
+                transform: translateY(0);
+            }
+            50% {
+                transform: translateY(-20px);
+            }
+            100% {
+                transform: translateY(0);
+            }
+        }
+
+        .main-header {
+            width: 100%;
+            height: 105px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 34px 80px;
+            position: relative;
+            z-index: 10;
+            box-sizing: border-box;
+        }
+
+        .brand-logo {
+        color: #fff;
+        font-size: 23px;
+        font-weight: 700;
+        letter-spacing: 0.1px;
+        margin: 0;
+      }
+
+      .main-nav {
+        margin-left: -10px;
+        margin-right: 10px;
+      }
+
+      .nav-list {
+        display: flex;
+        gap: 20px;
+        list-style: none;
+        padding: 0;
+        margin: 0;
+      }
+
+      .nav-link {
+        color: #fff;
+        font-size: 14px;
+        font-weight: 700;
+        padding: 10px 32px;
+        cursor: pointer;
+        text-decoration: none;
+        transition:
+          color 0.3s ease,
+          transform 0.3s ease;
+      }
+
+      .nav-link:hover {
+        color: #00b894;
+        transform: scale(1.1);
+      }
+
+      .sign-in-button {
+        margin-right: 150px;
+        width: 100px;
+        height: 40px;
+        border-radius: 25px;
+        box-shadow: 0px 2px 3.9px rgba(0, 0, 0, 0.17);
+        color: #f1f5f5;
+        font-size: 14px;
+        font-weight: 700;
+        cursor: pointer;
+        background: #0dc9c2;
+        border: none;
+        transition:
+          background-color 0.3s ease,
+          transform 0.2s ease;
+      }
+
+      .sign-in-button:hover {
+        background-color: #f0f0f0;
+        transform: scale(1.05);
+      }
+
+      .hero-section {
+        position: relative;
+        text-align: center;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        flex-grow: 1;
+        width: 100%;
+        padding-top: 100px;
+      }
+        .content-wrapper {
+            display: flex;
+            width: 100%;
+            max-width: 1200px;
+            flex-direction: column;
+            align-items: stretch;
+            margin: 0 auto;
+            padding: 0 80px;
+            box-sizing: border-box;
+        }
+
+        .section-title {
+            color: #fff;
+            font-size: 36px;
+            font-family: "Open Sans", sans-serif;
+            font-weight: 800;
+            line-height: 1;
+            letter-spacing: 0.2px;
+            text-align: center;
+            margin-top: 14px;
+            margin-bottom: 30px;
+            animation: fadeInUp 1s ease-out;
+        }
+
+        .support-content {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            margin-bottom: 30px;
+            color: #fff;
+        }
+
+        .support-section {
+            width: 100%;
+            margin-bottom: 30px;
+            display: flex;
+            flex-direction: column;
+            align-items: flex-start;
+        }
+
+        .support-section h2 {
+            font-size: 24px;
+            font-family: "Open Sans", sans-serif;
+            font-weight: 700;
+            margin-bottom: 15px;
+            text-align: left;
+        }
+
+        .support-section p {
+            font-size: 16px;
+            line-height: 24px;
+            margin-bottom: 15px;
+            text-align: left;
+        }
+
+        .contact-form {
+            background: #fff;
+            border-radius: 10px;
+            padding: 30px;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+            width: 100%;
+            max-width: 800px;
+            margin: 0 auto;
+            color: #333;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        .contact-form h2 {
+            font-size: 24px;
+            margin-bottom: 20px;
+            text-align: center;
+            color: #126663;
+            width: 100%;
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+            display: flex;
+            flex-direction: column;
+            align-items: flex-start;
+            width: 100%;
+            box-sizing: border-box;
+        }
+
+        .form-group label {
+            display: block;
+            font-size: 14px;
+            font-weight: 600;
+            margin-bottom: 5px;
+            color: #126663;
+            width: 100%;
+            text-align: left;
+        }
+
+        .form-group input,
+        .form-group select,
+        .form-group textarea {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+            font-size: 14px;
+            transition: all 0.3s ease;
+            box-sizing: border-box;
+            font-family: "Montserrat", sans-serif;
+        }
+
+        .form-group input:focus,
+        .form-group select:focus,
+        .form-group textarea:focus {
+            outline: none;
+            border-color: #0dc9c2;
+            box-shadow: 0 0 0 2px rgba(13, 201, 194, 0.2);
+        }
+
+        .form-group textarea {
+            resize: vertical;
+            min-height: 120px;
+        }
+
+        .form-row {
+            display: flex;
+            gap: 20px;
+            width: 100%;
+            justify-content: space-between;
+            margin-bottom: 0;
+        }
+
+        .form-row .form-group {
+            flex: 1;
+            margin-bottom: 20px;
+        }
+
+        .form-row .form-group label{
+            width: 100%;
+            text-align: left;
+        }
+
+        .form-row .form-group input,
+        .form-row .form-group select{
+            width: 100%;
+        }
+
+        .submit-button {
+            background: #0dc9c2;
+            color: #fff;
+            border: none;
+            padding: 12px 20px;
+            font-size: 16px;
+            font-weight: 600;
+            border-radius: 5px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            width: 100%;
+            margin-top: 10px;
+        }
+
+        .submit-button:hover {
+            background-color: #00b894;
+            transform: translateY(-2px);
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+        }
+
+        .submit-button:active {
+            transform: translateY(0);
+        }
+
+        .urgency-indicator {
+            display: flex;
+            gap: 10px;
+            margin-top: 5px;
+            width: 100%;
+            justify-content: space-between;
+        }
+
+        .urgency-option {
+            flex: 1;
+            text-align: center;
+            padding: 8px;
+            border-radius: 5px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            border: 1px solid #ddd;
+            background: #f9f9f9;
+        }
+
+        .urgency-option:hover {
+            background: #f0f0f0;
+        }
+
+        .urgency-option.selected {
+            background: #126663;
+            color: white;
+            border-color: #126663;
+        }
+
+        .file-upload {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            padding: 20px;
+            border: 2px dashed #ddd;
+            border-radius: 5px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-align: center;
+            width: 100%;
+            box-sizing: border-box;
+        }
+
+        .file-upload:hover {
+            border-color: #0dc9c2;
+            background: #f9f9f9;
+        }
+
+        .file-upload i {
+            font-size: 24px;
+            color: #0dc9c2;
+            margin-bottom: 10px;
+        }
+
+        .file-upload input {
+            display: none;
+        }
+
+        .privacy-notice {
+            font-size: 12px;
+            color: #666;
+            margin-top: 20px;
+            text-align: center;
+            width: 100%;
+        }
+
+        .privacy-notice a {
+            color: #0dc9c2;
+            text-decoration: none;
+        }
+
+        .privacy-notice a:hover {
+            text-decoration: underline;
+        }
+
+        /* Success Message */
+        .form-success {
+            display: none;
+            text-align: center;
+            padding: 30px;
+            width: 100%;
+            box-sizing: border-box;
+        }
+
+        .form-success i {
+            font-size: 48px;
+            color: #0dc9c2;
+            margin-bottom: 20px;
+        }
+
+        .form-success h3 {
+            color: #126663;
+            margin-bottom: 15px;
+        }
+
+        /* Responsive adjustments */
+        @media (max-width: 768px) {
+            .form-row {
+                flex-direction: column;
+                gap: 0;
+            }
+
+            .form-group label{
+                width: 100%;
+                text-align: left;
+            }
+
+            .form-row .form-group input,
+            .form-row .form-group select{
+                width: 100%;
+            }
+
+            .contact-form {
+                padding: 20px;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .contact-form {
+                padding: 15px;
+            }
+
+            .form-group {
+                margin-bottom: 15px;
+            }
+
+            .form-group label {
+                font-size: 12px;
+            }
+
+            .form-group input,
+            .form-group select,
+            .form-group textarea {
+                font-size: 12px;
+                padding: 10px;
+            }
+
+            .submit-button {
+                font-size: 14px;
+                padding: 10px 16px;
+            }
+
+            .file-upload {
+                padding: 15px;
+            }
+
+            .file-upload i {
+                font-size: 20px;
+            }
+
+            .form-success i{
+                font-size: 36px;
+            }
+        }
+    </style>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.5.0/font/bootstrap-icons.css">
+</head>
+<body>
+    <main class="support-container">
+        <img
+            src="https://cdn.builder.io/api/v1/image/assets/TEMP/a8c04f835448d4d197d0736bad8334dc361dc14b"
+            alt="Decorative top element"
+            class="decorative-element-top"
+            id="decorativeTop"
+        />
+
+        <header class="header" id="mainHeader">
+          <a href="index.html" class="logo">HEALTHIET</a>
+          <nav class="nav-links" id="mainNav">
+            <a href="index.html" class="nav-link">Home</a>
+            <a href="services.html" class="nav-link">Services</a>
+            <a href="Support.html" class="nav-link">Support</a>
+          </nav>
+          <a href="auth.html" class="sign-in-btn" id="signInButton">Sign in</a>
+        <span id="profileIconContainer"></span>
+        </header>
+
+       
+
+        <img
+            src="imgs/3.png"
+            alt="Decorative bottom element"
+            class="decorative-element-bottom"
+            id="decorativeBottom"
+        />
+
+        <div class="content-wrapper">
+            <h2 class="section-title">Support</h2>
+
+            <div class="support-content">
+                <div class="support-section">
+                    <h2>Frequently Asked Questions</h2>
+                    <p>
+                        Here are some common questions we receive. If you don't find
+                        your answer here, feel free to contact us directly.
+                    </p>
+                    <div class="faq-item">
+                        <h3>How do I use the Calorie Calculator?</h3>
+                        <p>
+                            Enter your personal information, activity level, and dietary
+                            goals to get personalized calorie recommendations.
+                        </p>
+                    </div>
+                    <div class="faq-item">
+                        <h3>Is my data secure?</h3>
+                        <p>
+                            Yes, we take your privacy seriously. Your data is encrypted
+                            and stored securely.
+                        </p>
+                    </div>
+                    <div class="faq-item">
+                        <h3>How accurate is the BMI Calculator?</h3>
+                        <p>
+                            The BMI Calculator provides a general estimate. For more
+                            precise results, consult a healthcare professional.
+                        </p>
+                    </div>
+                </div><div class="blur"></div>
+
+                <div class="support-section">
+                    <h2>Contact Us</h2>
+                    <p>
+                        If you have any questions or need further assistance, please
+                        fill out the form below, and we'll get back to you as soon
+                        as possible.
+                    </p>
+                </div>
+
+                <div class="contact-form">
+                    <h2>Get Personalized Health Support</h2>
+                    <form id="contactForm">
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="name">First Name</label>
+                                <input
+                                    type="text"
+                                    id="name"
+                                    name="name"
+                                    placeholder="Your first name"
+                                    required
+                                />
+                            </div>
+                            <div class="form-group">
+                                <label for="lastname">Last Name</label>
+                                <input
+                                    type="text"
+                                    id="lastname"
+                                    name="lastname"
+                                    placeholder="Your last name"
+                                    required
+                                />
+                            </div>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="email">Email Address</label>
+                            <input
+                                type="email"
+                                id="email"
+                                name="email"
+                                placeholder="your.email@example.com"
+                                required
+                            />
+                        </div>
+
+                        <div class="form-group">
+                            <label for="phone">Phone Number (Optional)</label>
+                            <input
+                                type="tel"
+                                id="phone"
+                                name="phone"
+                                placeholder="+1 (___) ___-____"
+                            />
+                        </div>
+
+                        <div class="form-group">
+                            <label for="inquiry-type">What can we help you with?</label>
+                            <select id="inquiry-type" name="inquiry-type" required>
+                                <option value="" disabled selected>Select an option</option>
+                                <option value="diet">Diet/Nutrition Advice</option>
+                                <option value="workout">Workout Plan</option>
+                                <option value="bmi">BMI/Calorie Questions</option>
+                                <option value="technical">Technical Support</option>
+                                <option value="other">Other Inquiry</option>
+                            </select>
+                        </div>
+
+                        <div class="form-group" id="urgency-group">
+                            <label>How urgent is your request?</label>
+                            <div class="urgency-indicator">
+                                <div class="urgency-option" data-value="low">Low</div>
+                                <div class="urgency-option" data-value="medium">Medium</div>
+                                <div class="urgency-option" data-value="high">High</div>
+                            </div>
+                            <input type="hidden" id="urgency" name="urgency" value="">
+                        </div>
+
+                        <div class="form-group">
+                            <label for="message">Tell us more</label>
+                            <textarea
+                                id="message"
+                                name="message"
+                                placeholder="Please describe your health goals, concerns, or questions..."
+                                required
+                            ></textarea>
+                        </div>
+
+                        <div class="form-group">
+                            <label>Upload supporting files (optional)</label>
+                            <div class="file-upload" id="fileUpload">
+                                <i class="fas fa-cloud-upload-alt"></i>
+                                <span>Click to upload files</span>
+                                <span style="font-size:12px;color:#666;">Max. file size: 5MB</span>
+                                <input type="file" id="fileInput" name="file">
+                            </div>
+                            <div id="fileName" style="margin-top:5px;font-size:12px;"></div>
+                        </div>
+
+                        <button type="submit" class="submit-button">
+                            <i class="fas fa-paper-plane"></i> Send Message
+                        </button>
+
+                        <div class="privacy-notice">
+                            By submitting this form, you agree to our <a href="#">Privacy Policy</a>.
+                            We'll never share your health information without your consent.
+                        </div>
+                    </form>
+
+                    <div class="form-success" id="formSuccess">
+                        <i class="fas fa-check-circle"></i>
+                        <h3>Thank You!</h3>
+                        <p>Your message has been sent successfully.</p>
+                        <p>Our health specialists will get back to you within 24 hours.</p>
+                        <p>For urgent matters, please call our support line at <strong>1-800-HEALTH</strong>.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+    <script>
+        const header = document.getElementById("mainHeader");
+        const decorativeTop = document.getElementById("decorativeTop");
+        const decorativeBottom = document.getElementById("decorativeBottom");
+        const navLinks = document.querySelectorAll(".nav-link");
+        const mobileNavLinks = document.querySelectorAll(".mobile-nav-link");
+        const signInButton = document.getElementById("signInButton");
+        const hamburgerMenu = document.getElementById("hamburgerMenu");
+        const mobileNav = document.getElementById("mobileNav");
+        const closeMenu = document.getElementById("closeMenu");
+        const contactForm = document.getElementById("contactForm");
+
+        hamburgerMenu.addEventListener("click", () => {
+            mobileNav.classList.add("active");
+            document.body.style.overflow = "hidden";
+        });
+
+        closeMenu.addEventListener("click", () => {
+            mobileNav.classList.remove("active");
+            document.body.style.overflow = "auto";
+        });
+
+        mobileNavLinks.forEach((link) => {
+            link.addEventListener("click", () => {
+                mobileNav.classList.remove("active");
+                document.body.style.overflow = "auto";
+            });
+        });
+
+        navLinks.forEach((link) => {
+            if (!link.classList.contains("active")) {
+                link.addEventListener("mouseenter", () => {
+                    link.style.color = "#00b894";
+                    link.style.transform = "scale(1.1)";
+                });
+                link.addEventListener("mouseleave", () => {
+                    link.style.color = "#fff";
+                    link.style.transform = "scale(1)";
+                });
+            }
+        });
+
+        signInButton.addEventListener("mouseenter", () => {
+            signInButton.style.backgroundColor = "#00b894";
+            signInButton.style.transform = "scale(1.05)";
+        });
+        signInButton.addEventListener("mouseleave", () => {
+            signInButton.style.backgroundColor = "#0dc9c2";
+            signInButton.style.transform = "scale(1)";
+        });
+
+        function floatElement(element, duration, distance, delay = 0) {
+            let direction = 1;
+            element.style.transition = `transform ${duration}s ease-in-out ${delay}s`;
+
+            function move() {
+                direction = -direction;
+                element.style.transform = `translateY(${direction * distance}px)`;
+                setTimeout(move, duration * 1000);
+            }
+
+            setTimeout(move, duration * 1000);
+        }
+
+        floatElement(decorativeTop, 6, 20);
+        floatElement(decorativeBottom, 6, 20, 2);
+
+        document.addEventListener('DOMContentLoaded', function () {
+            // Urgency selector
+            const urgencyOptions = document.querySelectorAll('.urgency-option');
+            urgencyOptions.forEach(option => {
+                option.addEventListener('click', function() {
+                    urgencyOptions.forEach(opt => opt.classList.remove('selected'));
+                    this.classList.add('selected');
+                    document.getElementById('urgency').value = this.dataset.value;
+                });
+            });
+
+            // File upload display
+            const fileUpload = document.getElementById('fileUpload');
+            const fileInput = document.getElementById('fileInput');
+            const fileName = document.getElementById('fileName');
+            
+            fileUpload.addEventListener('click', function() {
+                fileInput.click();
+            });
+            
+            fileInput.addEventListener('change', function() {
+                if (this.files.length > 0) {
+                    fileName.textContent = `Selected: ${this.files[0].name}`;
+                    fileUpload.style.borderColor = '#0dc9c2';
+                    fileUpload.style.backgroundColor = '#f0fafa';
+                }
+            });
+
+            // Form submission
+            const contactForm = document.getElementById('contactForm');
+            const formSuccess = document.getElementById('formSuccess');
+            
+            contactForm.addEventListener('submit', function(e) {
+                e.preventDefault();
+                
+                // Validate urgency selection
+                if (!document.getElementById('urgency').value) {
+                    alert('Please select how urgent your request is');
+                    return;
+                }
+                
+                // 1. Collect all form data
+                const formData = new FormData(contactForm);
+                
+                // 2. Send via AJAX to your server
+                fetch('/your-server-endpoint', {  // Replace '/your-server-endpoint'
+                    method: 'POST',
+                    body: formData,
+                })
+                .then(response => {
+                    if (!response.ok) {
+                        throw new Error(`HTTP error! status: ${response.status}`);
+                    }
+                    return response.json();  // Or response.text(), depending on your server
+                })
+                .then(data => {
+                    // 3. Handle response (success/error)
+                    console.log('Success:', data);
+                    contactForm.style.display = 'none';
+                    formSuccess.style.display = 'block';
+                    formSuccess.scrollIntoView({ behavior: 'smooth' });
+
+                    // 4. Optionally reset the form
+                    contactForm.reset();
+                    fileName.textContent = ''; // Clear the file name display
+                    fileUpload.style.borderColor = '#ddd';  // Reset file upload style
+                    fileUpload.style.backgroundColor = '#fff';
+                    
+                })
+                .catch(error => {
+                    console.error('Error:', error);
+                    alert('Sorry, there was an error submitting your request. Please try again.');
+                });
+            });
+
+            // Dynamic field adjustments based on inquiry type
+            const inquiryType = document.getElementById('inquiry-type');
+            inquiryType.addEventListener('change', function() {
+                // You could show/hide fields based on selection
+                // For example, show workout details if workout plan is selected
+            });
+        });
+
+        document.addEventListener("DOMContentLoaded", function () {
+  const mainHeader = document.getElementById("mainHeader") || document.getElementById("header") || document.querySelector("header");
+  const signInButton = document.getElementById("signInButton");
+  function updateAuthUI() {
+    const isLoggedIn = window.isLoggedIn && window.isLoggedIn();
+    if (isLoggedIn) {
+      if (signInButton) signInButton.style.display = 'none';
+      if (!document.getElementById('profileIcon')) {
+        const userRole = window.getUserRole ? window.getUserRole() : 'Public';
+        const dashboardUrl = window.getDashboardUrl ? window.getDashboardUrl(userRole) : 'mentee_dashboard.html';
+        const profileLink = document.createElement('a');
+        profileLink.href = dashboardUrl;
+        profileLink.innerHTML = '<i class="bi bi-person-circle user-profile-icon" id="profileIcon" title="Profile"></i>';
+        profileLink.style.marginLeft = '16px';
+        if (mainHeader) mainHeader.appendChild(profileLink);
+      }
+    } else {
+      if (signInButton) signInButton.style.display = '';
+      const existingIcon = document.getElementById('profileIcon');
+      if (existingIcon && existingIcon.parentNode) {
+        existingIcon.parentNode.remove();
+      }
+    }
+  }
+  updateAuthUI();
+  window.addEventListener('storage', updateAuthUI);
+});
+    </script>
+    <script src="js/globalAuth.js"></script>
+</body>
+</html>

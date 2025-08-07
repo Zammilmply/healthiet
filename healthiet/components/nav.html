@@ -1,0 +1,58 @@
+<!-- Universal Navigation Component -->
+<!-- Add this to your HTML pages where you want consistent navigation -->
+<nav class="universal-nav" style="background: var(--primary-color, #126663); color: white; padding: 10px 20px; display: flex; justify-content: space-between; align-items: center;">
+    <div class="nav-brand">
+        <a href="index.html" style="color: white; text-decoration: none; font-weight: bold;">Healthiet</a>
+    </div>
+    
+    <div class="nav-links">
+        <a href="bmi.html" style="color: white; text-decoration: none; margin: 0 10px;">BMI Calculator</a>
+        <a href="caloriecalculator.html" style="color: white; text-decoration: none; margin: 0 10px;">Calorie Calculator</a>
+        <a href="services.html" style="color: white; text-decoration: none; margin: 0 10px;">Services</a>
+        <a href="contact.html" style="color: white; text-decoration: none; margin: 0 10px;">Contact</a>
+    </div>
+    
+    <div class="nav-auth">
+        <!-- Shown when user is logged out -->
+        <div data-auth="logged-out" style="display: block;">
+            <a href="auth.html" style="background: var(--secondary-color, #0dc9c2); color: white; padding: 8px 16px; border-radius: 5px; text-decoration: none;">Sign In</a>
+        </div>
+        
+        <!-- Shown when user is logged in -->
+        <div data-auth="logged-in" style="display: none;">
+            <span data-user-name style="margin-right: 10px;">User Name</span>
+            <div style="display: inline-block; position: relative;">
+                <button onclick="toggleUserMenu()" style="background: transparent; border: 1px solid white; color: white; padding: 5px 10px; border-radius: 5px; cursor: pointer;">
+                    <i class="bi bi-person-circle"></i> <span data-user-role>Role</span>
+                </button>
+                <div id="userMenu" style="display: none; position: absolute; right: 0; top: 100%; background: white; color: black; border: 1px solid #ddd; border-radius: 5px; min-width: 150px; z-index: 1000;">
+                    <a href="#" onclick="goToDashboard()" style="display: block; padding: 10px; text-decoration: none; color: black; border-bottom: 1px solid #eee;">Dashboard</a>
+                    <a href="#" data-action="logout" style="display: block; padding: 10px; text-decoration: none; color: black;">Logout</a>
+                </div>
+            </div>
+        </div>
+    </div>
+</nav>
+
+<script>
+// Universal navigation functions
+function toggleUserMenu() {
+    const menu = document.getElementById('userMenu');
+    menu.style.display = menu.style.display === 'none' ? 'block' : 'none';
+}
+
+function goToDashboard() {
+    if (window.authManager) {
+        window.authManager.redirectToDashboard();
+    }
+}
+
+// Close menu when clicking outside
+document.addEventListener('click', function(e) {
+    const menu = document.getElementById('userMenu');
+    const button = e.target.closest('button');
+    if (menu && !button) {
+        menu.style.display = 'none';
+    }
+});
+</script>

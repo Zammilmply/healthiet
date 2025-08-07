@@ -1,0 +1,689 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Healthiet home page</title>
+    <link
+      href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;700&display=swap"
+      rel="stylesheet"
+    />
+    
+    <link
+      rel="stylesheet"
+      href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.5.0/font/bootstrap-icons.css"
+    />
+    <style>
+      body {
+        margin: 0;
+        padding: 0;
+        font-family: "Montserrat", sans-serif;
+        background: #126663;
+        display: flex;
+        flex-direction: column;
+        min-height: 100vh;
+        overflow-x: hidden;
+      }
+
+      .landing-container {
+        width: 100%;
+        height: 100%;
+        min-height: 100vh;
+        position: relative;
+        overflow: hidden;
+        display: flex;
+        flex-direction: column;
+      }
+
+      .decorative-element-top {
+        width: 400px;
+        height: 400px;
+        position: absolute;
+        right: -35px;
+        top: -10px;
+        flex-shrink: 0;
+        animation: float 6s ease-in-out infinite;
+      }
+
+      .decorative-element-bottom {
+        position: absolute;
+        width: max-content;
+        height: max-content;
+        padding: 0;
+        margin-bottom: 220px;
+        left: 0;
+        animation: float 6s ease-in-out infinite alternate;
+      }
+
+      @keyframes float {
+        0% {
+          transform: translateY(0);
+        }
+        50% {
+          transform: translateY(-20px);
+        }
+        100% {
+          transform: translateY(0);
+        }
+      }
+
+      .main-header {
+        width: 100%;
+        height: 105px;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        padding: 0 57px;
+        position: relative;
+        z-index: 1;
+        opacity: 0;
+        transform: translateY(-20px);
+        animation: headerAnimation 1s ease-out 0.5s forwards;
+      }
+
+      @keyframes headerAnimation {
+        from {
+          opacity: 0;
+          transform: translateY(-20px);
+        }
+        to {
+          opacity: 1;
+          transform: translateY(0);
+        }
+      }
+
+      .brand-logo {
+        color: #fff;
+        font-size: 23px;
+        font-weight: 700;
+        letter-spacing: 0.1px;
+        margin: 0;
+      }
+
+      .header {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        padding: 33px 57px;
+        position: relative;
+        max-width: 1280px;
+        margin: 0 auto;
+        animation: fade-in 1s ease-out;
+        z-index: 10;
+      }
+
+      .logo {
+        color: #fff;
+        font-family: "Montserrat", sans-serif;
+        font-size: 23px;
+        font-weight: 700;
+        letter-spacing: 0.1px;
+        right: 350px;
+        text-decoration: none;
+        transition: all 0.3s ease;
+        position: relative;
+      }
+
+      .logo::after {
+        content: '';
+        position: absolute;
+        bottom: -5px;
+        left: 0;
+        width: 0;
+        height: 2px;
+        background: #0dc9c2;
+        transition: width 0.3s ease;
+      }
+
+      .logo:hover::after {
+        width: 100%;
+      }
+
+      .nav-links {
+        display: flex;
+        gap: 10px;
+      }
+
+      .nav-link {
+        color: #fff;
+        font-family: "Montserrat", sans-serif;
+        font-size: 14px;
+        font-weight: 700;
+        padding: 10px 32px;
+        cursor: pointer;
+        text-decoration: none;
+        transition: all 0.3s ease;
+        position: relative;
+        overflow: hidden;
+        border-radius: 25px;
+      }
+
+      .nav-link::before {
+        content: '';
+        position: absolute;
+        top: 0;
+        left: -100%;
+        width: 100%;
+        height: 100%;
+        background: rgba(13, 201, 194, 0.1);
+        transition: left 0.3s ease;
+        z-index: -1;
+      }
+
+      .nav-link:hover::before {
+        left: 0;
+      }
+
+      .nav-link:hover {
+        color: #0dc9c2;
+        transform: translateY(-3px);
+        text-shadow: 0 5px 15px rgba(13, 201, 194, 0.4);
+      }
+
+      .sign-in-btn {
+        color: #fff;
+        font-family: "Montserrat", sans-serif;
+        font-size: 14px;
+        font-weight: 700;
+        padding: 10px 32px;
+        border-radius: 25px;
+        cursor: pointer;
+        left: 350px;
+        background-color: #0dc9c2;
+        border: none;
+        transition: all 0.3s ease;
+        position: relative;
+        overflow: hidden;
+        z-index: 1;
+        text-decoration: none;
+      }
+
+      .sign-in-btn::before {
+        content: '';
+        position: absolute;
+        top: 0;
+        left: -100%;
+        width: 100%;
+        height: 100%;
+        background-color: #00b894;
+        transition: left 0.3s ease;
+        z-index: -1;
+      }
+
+      .sign-in-btn:hover::before {
+        left: 0;
+      }
+
+      .sign-in-btn:hover {
+        transform: translateY(-3px);
+        box-shadow: 0 10px 20px rgba(13, 201, 194, 0.3);
+      }
+      .nav-links {
+        display: flex;
+        gap: 10px;
+      }
+
+      .nav-link {
+        color: #fff;
+        font-family: "Montserrat", sans-serif;
+        font-size: 14px;
+        font-weight: 700;
+        padding: 10px 32px;
+        cursor: pointer;
+        text-decoration: none;
+        transition: all 0.3s ease;
+        position: relative;
+        overflow: hidden;
+        border-radius: 25px;
+      }
+
+      .nav-link::before {
+        content: '';
+        position: absolute;
+        top: 0;
+        left: -100%;
+        width: 100%;
+        height: 100%;
+        background: rgba(13, 201, 194, 0.1);
+        transition: left 0.3s ease;
+        z-index: -1;
+      }
+
+      .nav-link:hover::before {
+        left: 0;
+      }
+
+      .nav-link:hover {
+        color: #0dc9c2;
+        transform: translateY(-3px);
+        text-shadow: 0 5px 15px rgba(13, 201, 194, 0.4);
+      }
+
+      .sign-in-btn {
+        color: #fff;
+        font-family: "Montserrat", sans-serif;
+        font-size: 14px;
+        font-weight: 700;
+        padding: 10px 32px;
+        border-radius: 25px;
+        cursor: pointer;
+        background-color: #0dc9c2;
+        border: none;
+        transition: all 0.3s ease;
+        position: relative;
+        overflow: hidden;
+        z-index: 1;
+        text-decoration: none;
+      }
+
+      .sign-in-btn::before {
+        content: '';
+        position: absolute;
+        top: 0;
+        left: -100%;
+        width: 100%;
+        height: 100%;
+        background-color: #00b894;
+        transition: left 0.3s ease;
+        z-index: -1;
+      }
+
+      .sign-in-btn:hover::before {
+        left: 0;
+      }
+
+      .sign-in-btn:hover {
+        transform: translateY(-3px);
+        box-shadow: 0 10px 20px rgba(13, 201, 194, 0.3);
+      }
+
+      @keyframes fade-in {
+        from {
+          opacity: 0;
+          transform: translateY(-20px);
+        }
+        to {
+          opacity: 1;
+          transform: translateY(0);
+        }
+      }
+
+      .hero-section {
+        position: relative;
+        text-align: center;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        flex-grow: 1;
+        width: 100%;
+        padding-top: 100px;
+      }
+
+      .welcome-text {
+        width: 900px;
+        height: 58px;
+        flex-shrink: 0;
+        margin-top: -50px;
+        color: #fbfbfb;
+        text-align: center;
+        font-family: "Beacon Aesthetic";
+        font-size: 80px;
+        font-style: normal;
+        font-weight: 400;
+        line-height: normal;
+        text-transform: uppercase;
+        opacity: 0;
+        transform: translateY(20px);
+        animation: welcomeAnimation 1s ease-out 0.8s forwards;
+      }
+
+      @keyframes welcomeAnimation {
+        from {
+          opacity: 0;
+          transform: translateY(20px);
+        }
+        to {
+          opacity: 1;
+          transform: translateY(0);
+        }
+      }
+
+      .hero-title {
+        width: 100%;
+        height: 214px;
+        margin-top: -50px;
+        flex-shrink: 0;
+        color: #fff;
+        text-align: center;
+        font-family: Slimlines;
+        font-size: 250px;
+        font-style: normal;
+        font-weight: 400;
+        line-height: normal;
+        text-transform: uppercase;
+        opacity: 0;
+        transform: translateY(20px);
+        animation: titleAnimation 1s ease-out 1s forwards;
+      }
+
+      @keyframes titleAnimation {
+        from {
+          opacity: 0;
+          transform: translateY(20px);
+        }
+        to {
+          opacity: 1;
+          transform: translateY(0);
+        }
+      }
+
+      .cta-button {
+        display: flex;
+        border-radius: 29px;
+        background: #0dc9c2;
+        box-shadow: 0px 2px 4px 0px rgba(0, 0, 0, 0.1);
+        width: 166px;
+        height: 53px;
+        margin-top: -100px;
+        margin-bottom: 70px;
+        cursor: pointer;
+        padding: 10px 32px;
+        justify-content: center;
+        align-items: center;
+        gap: 10px;
+        flex-shrink: 0;
+        color: var(--Light-text-color, #fff);
+        font-family: Montserrat;
+        font-size: 16px;
+        font-style: normal;
+        font-weight: 700;
+        line-height: 28px;
+        letter-spacing: 0.2px;
+        border: none;
+        transition:
+          background-color 0.3s ease,
+          transform 0.2s ease;
+        animation: buttonAnimation 1s ease-out 1.2s forwards;
+        opacity: 0;
+        transform: scale(0.8);
+      }
+
+      @keyframes buttonAnimation {
+        from {
+          opacity: 0;
+          transform: scale(0.8);
+        }
+        to {
+          opacity: 1;
+          transform: scale(1);
+        }
+      }
+
+      .cta-button:hover {
+        background-color: #00b894;
+        transform: scale(1.05);
+      }
+
+      @media (max-width: 991px) {
+        .decorative-element-top,
+        .decorative-element-bottom {
+          width: 300px;
+          height: 300px;
+        }
+
+        .main-nav {
+          display: none;
+        }
+
+        .welcome-text {
+          font-size: 40px;
+        }
+
+        .hero-title {
+          font-size: 120px;
+        }
+      }
+
+      @media (max-width: 640px) {
+        .main-header {
+          height: 80px;
+        }
+
+        .brand-logo {
+          font-size: 20px;
+        }
+
+        .decorative-element-top,
+        .decorative-element-bottom {
+          width: 200px;
+          height: 200px;
+        }
+
+        .welcome-text {
+          font-size: 30px;
+          margin-top: 80px;
+        }
+
+        .hero-title {
+          font-size: 80px;
+          margin-top: 20px;
+        }
+
+        .cta-button {
+          margin-top: 40px;
+        }
+      }
+
+      @font-face {
+        font-family: "Beacon Aesthetic";
+        src: url("fonts/beaconaesthetic-1jje4.ttf") format("truetype");
+      }
+
+      @font-face {
+        font-family: "Slimlines";
+        src: url("fonts/Slimlines.ttf") format("truetype");
+      }
+
+      .user-profile-icon {
+        font-size: 28px;
+        color: #fff;
+        transition: color 0.3s ease;
+      }
+
+      .user-profile-icon:hover {
+        color: #00b894;
+      }
+    </style>
+  </head>
+  <body>
+    <main class="landing-container">
+      <div class="floating-particles" id="particlesContainer"></div>
+      <img
+        src="https://cdn.builder.io/api/v1/image/assets/TEMP/a8c04f835448d4d197d0736bad8334dc361dc14b"
+        alt="Decorative top element"
+        class="decorative-element-top"
+        id="decorativeTop"
+      />
+
+      <header class="header" id="mainHeader">
+        <a href="index.html" class="logo">HEALTHIET</a>
+        <nav class="nav-links" id="mainNav">
+          <a href="index.html" class="nav-link">Home</a>
+          <a href="services.html" class="nav-link">Services</a>
+          <a href="Support.html" class="nav-link">Support</a>
+        </nav>
+        <a href="auth.html" class="sign-in-btn" id="signInButton">Sign in</a>
+        <span id="profileIconContainer"></span>
+      </header>
+
+      <img
+        src="https://cdn.builder.io/api/v1/image/assets/TEMP/97df0c74b19b5ed25a0646b18a14ccf93fefd544"
+        alt="Decorative bottom element"
+        class="decorative-element-bottom"
+        id="decorativeBottom"
+        style="bottom: -250px"
+      />
+
+      <section class="hero-section" id="heroSection">
+        <p class="welcome-text" id="welcomeText">welcome to</p>
+        <h2 class="hero-title" id="heroTitle">HEALTHIET</h2>
+        <button class="cta-button" id="ctaButton">Get Started</button>
+        <div class="blur1"></div>
+      </section>
+    </main>
+    <script>
+      document.addEventListener('DOMContentLoaded', function () {
+        const header = document.getElementById("mainHeader");
+        const navList = document.getElementById("navList");
+        const navLinks = document.querySelectorAll(".nav-link");
+        const signInButton = document.getElementById("signInButton");
+        const welcomeText = document.getElementById("welcomeText");
+        const heroTitle = document.getElementById("heroTitle");
+        const ctaButton = document.getElementById("ctaButton");
+        const decorativeTop = document.getElementById("decorativeTop");
+        const decorativeBottom = document.getElementById("decorativeBottom");
+
+        header.style.opacity = 0;
+        header.style.transform = "translateY(-20px)";
+        setTimeout(() => {
+          header.style.transition = "all 1s ease-out";
+          header.style.opacity = 1;
+          header.style.transform = "translateY(0)";
+        }, 500);
+
+        navLinks.forEach((link) => {
+          link.style.transition = "color 0.3s ease, transform 0.3s ease";
+          link.addEventListener("mouseenter", () => {
+            link.style.color = "#00b894";
+            link.style.transform = "scale(1.1)";
+          });
+          link.addEventListener("mouseleave", () => {
+            link.style.color = "#fff";
+            link.style.transform = "scale(1)";
+          });
+        });
+
+        // Nav link hover effect for workout style
+        document.querySelectorAll('.nav-link').forEach(link => {
+          link.addEventListener('mouseenter', () => {
+            link.style.color = '#0dc9c2';
+            link.style.transform = 'translateY(-3px)';
+            link.style.textShadow = '0 5px 15px rgba(13, 201, 194, 0.4)';
+          });
+          link.addEventListener('mouseleave', () => {
+            link.style.color = '#fff';
+            link.style.transform = 'none';
+            link.style.textShadow = 'none';
+          });
+        });
+
+        signInButton.style.transition =
+          "background-color 0.3s ease, transform 0.2s ease";
+        signInButton.addEventListener("mouseenter", () => {
+          signInButton.style.backgroundColor = "#f0f0f0";
+          signInButton.style.transform = "scale(1.05)";
+        });
+        signInButton.addEventListener("mouseleave", () => {
+          signInButton.style.backgroundColor = "#0dc9c2";
+          signInButton.style.transform = "scale(1)";
+        });
+
+        welcomeText.style.opacity = 0;
+        welcomeText.style.transform = "translateY(20px)";
+        setTimeout(() => {
+          welcomeText.style.transition = "all 1s ease-out";
+          welcomeText.style.opacity = 1;
+          welcomeText.style.transform = "translateY(0)";
+        }, 800);
+
+        heroTitle.style.opacity = 0;
+        heroTitle.style.transform = "translateY(20px)";
+        setTimeout(() => {
+          heroTitle.style.transition = "all 1s ease-out";
+          heroTitle.style.opacity = 1;
+          heroTitle.style.transform = "translateY(0)";
+        }, 1000);
+
+        ctaButton.style.opacity = 0;
+        ctaButton.style.transform = "scale(0.8)";
+        setTimeout(() => {
+          ctaButton.style.transition = "all 1s ease-out";
+          ctaButton.style.opacity = 1;
+          ctaButton.style.transform = "scale(1)";
+        }, 1200);
+
+        ctaButton.addEventListener("mouseenter", () => {
+          ctaButton.style.backgroundColor = "#00b894";
+          ctaButton.style.transform = "scale(1.05)";
+        });
+        ctaButton.addEventListener("mouseleave", () => {
+          ctaButton.style.backgroundColor = "#0dc9c2";
+          ctaButton.style.transform = "scale(1)";
+        });
+        ctaButton.addEventListener("click", () => {
+          window.location.href = "services.html";
+        });
+
+        function floatElement(element, duration, distance, delay = 0) {
+          let direction = 1;
+          element.style.transition = `transform ${duration}s ease-in-out ${delay}s`;
+
+          function move() {
+            direction = -direction;
+            element.style.transform = `translateY(${direction * distance}px)`;
+            setTimeout(move, duration * 1000);
+          }
+
+          setTimeout(move, duration * 1000);
+        }
+
+        floatElement(decorativeTop, 6, 20);
+        floatElement(decorativeBottom, 6, 20, 2000);
+
+        function updateLayout() {
+          if (window.innerWidth < 992) {
+            navList.style.display = "none";
+          } else {
+            navList.style.display = "flex";
+          }
+        }
+
+        updateLayout();
+        window.addEventListener("resize", updateLayout);
+      });
+    </script>
+    <script>
+      document.addEventListener("DOMContentLoaded", function () {
+        const mainHeader = document.getElementById("mainHeader") || document.getElementById("header") || document.querySelector("header");
+        const signInButton = document.getElementById("signInButton");
+        function updateAuthUI() {
+          const isLoggedIn = window.isLoggedIn && window.isLoggedIn();
+          if (isLoggedIn) {
+            if (signInButton) signInButton.style.display = 'none';
+            if (!document.getElementById('profileIcon')) {
+              const userRole = window.getUserRole ? window.getUserRole() : 'Public';
+              const dashboardUrl = window.getDashboardUrl ? window.getDashboardUrl(userRole) : 'mentee_dashboard.html';
+              const profileLink = document.createElement('a');
+              profileLink.href = dashboardUrl;
+              profileLink.innerHTML = '<i class="bi bi-person-circle user-profile-icon" id="profileIcon" title="Profile"></i>';
+              profileLink.style.marginLeft = '16px';
+              if (mainHeader) mainHeader.appendChild(profileLink);
+            }
+          } else {
+            if (signInButton) signInButton.style.display = '';
+            const existingIcon = document.getElementById('profileIcon');
+            if (existingIcon && existingIcon.parentNode) {
+              existingIcon.parentNode.remove();
+            }
+          }
+        }
+        updateAuthUI();
+        window.addEventListener('storage', updateAuthUI);
+      });
+    </script>
+    <script src="js/globalAuth.js"></script>
+    <script src="js/authInit.js"></script>
+    <script src="js/clientLogger.js"></script>
+  </body>
+</html>
